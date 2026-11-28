@@ -1,6 +1,13 @@
+import Fetch_Data from "../components/Fetch_Data";
+
 function Home(){
+
+
     return(
-      <h1>Welcome to the main page🦋</h1>
+      <div>
+        <h1>Welcome Home🦋</h1>
+          <Fetch_Data/>
+      </div>
     );
 }
 
