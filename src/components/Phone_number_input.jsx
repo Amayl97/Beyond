@@ -1,4 +1,4 @@
-
+import "../style/login_page.css";
 import { useState } from "react";
 
 function Phone_number_input({ onLogin }) {
@@ -10,6 +10,8 @@ function Phone_number_input({ onLogin }) {
     "+82": 10,
     "+81": 10,
   };
+
+ 
 
   const [countryCode, setCountryCode] = useState("+92");
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -32,15 +34,16 @@ function Phone_number_input({ onLogin }) {
     setPhoneError("");
   };
 
-  return (
-    <form onSubmit={handleSubmit}>
-      <label>Login</label>
+  
 
+  return (
+    <form onSubmit={handleSubmit} className="loginForm">
+       <h2 className="heading">Login</h2>
       {phoneError && (
         <p className="error">{phoneError}</p>
       )}
 
-      <div>
+      <div className="phoneInp">
         <select
           name="country_code"
           id="country_code"
@@ -69,7 +72,7 @@ function Phone_number_input({ onLogin }) {
         />
       </div>
 
-      <button type="submit">Login</button>
+      <button type="submit" className="loginBtn">Login</button>
     </form>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "../style/login_page.css";
 
 function OTP({onAuthentication, onBack}) {
     const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -24,10 +25,10 @@ function OTP({onAuthentication, onBack}) {
 
     
   return (
-    <div>
-      <h3>Verify your Phone number</h3>
-      <p>Enter the 6-digit code sent to your phone.</p>
-      <div className="otp-container">
+    <div className="otpContainer">
+      <h3 className="heading">Verify your Phone number</h3>
+      <p className="para">Enter the 6-digit code sent to your phone.</p>
+      <div className="otpInp">
        {Array.from({length:6}).map((_, index) => (
         <input
         key={index}
@@ -36,12 +37,15 @@ function OTP({onAuthentication, onBack}) {
         maxLength={1}
         onChange={(e) => handleSubmission(e, index)}
         value={otp[index]}
+        id="inpBoxOtp"
         />
        ))}
       </div>
-
-     <button onClick={onBack}>Back</button>
-      <button onClick={verifyOTP}>Submit</button>
+     <div className="btnsContainer">
+       <button onClick={onBack} className="btn" id="backBtn">Back</button>
+       <button onClick={verifyOTP} className="btn" id="submitBtn">Submit</button>
+     </div>
+     
 
     </div>
   );
