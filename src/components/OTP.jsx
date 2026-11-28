@@ -13,7 +13,7 @@ function OTP({onAuthentication, onBack}) {
 
   const verifyOTP = () => {
     const fullOtp = otp.join("");
-    console.log(fullOtp);
+    // console.log(fullOtp);
     if(fullOtp === "123456"){
         onAuthentication();
     }else{

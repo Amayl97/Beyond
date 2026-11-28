@@ -1,58 +1,77 @@
+
 import { useState } from "react";
 
-function Phone_number_input({onLogin}){
+function Phone_number_input({ onLogin }) {
   const phoneLengths = {
-  "+92": 10,
-  "+1": 10,
-  "+44": 10,
-  "+91": 10,
-  "+82": 10,
-  "+81": 10,
+    "+92": 10,
+    "+1": 10,
+    "+44": 10,
+    "+91": 10,
+    "+82": 10,
+    "+81": 10,
   };
-   const [countryCode, setCountryCode] = useState("+92");
-   const [phoneNumber, setPhoneNumber] = useState("");
-   const [phoneError, setPhoneError] = useState("");
-   
-   const handleSubmit = (e) => {
-    e.preventDefault();
-   }
 
-   const handlePhoneNumber = (e) => {
+  const [countryCode, setCountryCode] = useState("+92");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [phoneError, setPhoneError] = useState("");
+
+  const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (phoneNumber.length !== phoneLengths[countryCode]) {
+      setPhoneError("Enter a valid number!");
+      return;
+    }
+
+    onLogin(`${countryCode}${phoneNumber}`);
+  };
+
+  const handlePhoneNumber = (e) => {
     const digitOnly = e.target.value.replace(/\D/g, "");
     setPhoneNumber(digitOnly);
-    setPhoneError("Enter a valid number!")
     setPhoneError("");
-   }
+  };
 
+  return (
+    <form onSubmit={handleSubmit}>
+      <label>Login</label>
 
-    return(
-        <form onSubmit={handleSubmit}>
+      {phoneError && (
+        <p className="error">{phoneError}</p>
+      )}
 
-         <label>Login</label>
-         {phoneError && (
-            <p className="error">{phoneError}</p>
-         )}
-         <div>
-            <select name="country_code" id="country_code" value={countryCode} onChange={(e) => setCountryCode(e.target.value)} required>
-              <option value="+92">🇵🇰 +92</option>
-              <option value="+1">🇺🇸 +1</option>
-              <option value="+44">🇬🇧 +44</option>
-              <option value="+91">🇮🇳 +91</option>
-              <option value="+82">🇰🇷 +82</option>
-              <option value="+81">🇯🇵 +81</option>
-            </select>
+      <div>
+        <select
+          name="country_code"
+          id="country_code"
+          value={countryCode}
+          onChange={(e) => setCountryCode(e.target.value)}
+          required
+        >
+          <option value="+92">🇵🇰 +92</option>
+          <option value="+1">🇺🇸 +1</option>
+          <option value="+44">🇬🇧 +44</option>
+          <option value="+91">🇮🇳 +91</option>
+          <option value="+82">🇰🇷 +82</option>
+          <option value="+81">🇯🇵 +81</option>
+        </select>
 
-            <input type="tel" name="phoneNumber" id="phoneNumber" placeholder="3001234567" value={phoneNumber} maxLength={phoneLengths[countryCode]} minLength={phoneLengths[countryCode]}
-            onChange={(e) =>  handlePhoneNumber(e)} required
-            />
+        <input
+          type="tel"
+          name="phoneNumber"
+          id="phoneNumber"
+          placeholder="3001234567"
+          value={phoneNumber}
+          maxLength={phoneLengths[countryCode]}
+          minLength={phoneLengths[countryCode]}
+          onChange={handlePhoneNumber}
+          required
+        />
+      </div>
 
-         </div>
-
-         <button type="submit" onClick={onLogin}>Login</button>
-
-        </form>
-    );
+      <button type="submit">Login</button>
+    </form>
+  );
 }
 
 export default Phone_number_input;

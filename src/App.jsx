@@ -3,13 +3,20 @@ import Home from "./pages/Home";
 import { useState } from "react";
 
 function App(){
-   const [isAuthenticated, setAuthentication] = useState(false);
+   const [isAuthenticated, setAuthentication] = useState(
+  localStorage.getItem("isAuthenticated") === "true"
+   );
+
+   function handleAuthentication() {
+  localStorage.setItem("isAuthenticated", "true");
+  setAuthentication(true);
+}
 
     return(
        isAuthenticated ? (
        <Home />
     ) : (
-      <Login_page onAuthentication={() => setAuthentication(true)} />
+      <Login_page  onAuthentication={handleAuthentication}/>
        ) 
     );
 }
