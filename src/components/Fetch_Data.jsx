@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Heart } from "lucide-react";
 import Product_details from "./Product_details";
 
 function Fetch_Data() {
@@ -8,6 +7,7 @@ function Fetch_Data() {
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedProduct, setSelectedProduct] = useState(null);
+  const [visibleProducts, setVisibleProducts] = useState(6);
 
   useEffect(() => {
     fetch("https://dummyjson.com/products")
@@ -33,8 +33,8 @@ function Fetch_Data() {
     ) ?? [];
 
   return (
-    <div>
-      <div>
+    <div className="wrapper">
+      <div className="inpDiv">
         <input
           type="text"
           placeholder="Search products..."
@@ -42,10 +42,10 @@ function Fetch_Data() {
           onChange={(e) => setSearchTerm(e.target.value)}
         />
 
-        <button>search</button>
+        <button className="searchBtn">search</button>
       </div>
 
-      <div className="list_items">
+      <div className="container">
         {loading ? (
           <p>Loading products...</p>
         ) : error ? (
@@ -56,25 +56,30 @@ function Fetch_Data() {
             onBack={() => setSelectedProduct(null)}
           />
         ) : filteredProduct.length === 0 ? (
-          <p>No products found.</p>
+          <p className="noProd">No products found.</p>
         ) : (
-          filteredProduct.map((product) => (
-            <div key={product.id}>
-              <img src={product.thumbnail} alt={product.title} />
-              <h3>{product.title}</h3>
-              <p>${product.price}</p>
-              <div className="btns">
-                <button onClick={() => setSelectedProduct(product)}>
-                  view details
-                </button>
-                <button>
-                  <Heart />
-                </button>
-              </div>
-            </div>
-          ))
+      <div className="list_items">
+      {filteredProduct.slice(0, visibleProducts).map((product) => (
+        <div
+          key={product.id}
+          onClick={() => setSelectedProduct(product)}
+          className="productDiv"
+        >
+          <img src={product.thumbnail} alt={product.title} />
+          <p className="title">{product.title}</p>
+          <p className="price">${product.price}</p>
+        </div>
+      ))}
+    </div>
         )}
+
+        {selectedProduct === null && filteredProduct.length > visibleProducts && (
+             <button onClick={() => setVisibleProducts(visibleProducts + 6)} className="showMore">
+              Show More
+             </button>
+          )}
       </div>
+      
     </div>
   );
 }
