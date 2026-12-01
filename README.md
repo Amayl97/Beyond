@@ -10,6 +10,52 @@
 - **User Event** – Simulating user interactions such as typing, clicking, and selecting options.
 - **Jest DOM** – Providing additional DOM matchers for assertions.
 
+## Project Structure
+
+```text
+YouBloom/
+│
+│
+├── src/
+│   ├── assets/
+│   │   ├── img1.jpg
+│   │   └── img2.jpg
+│   │
+│   ├── components/
+│   │   ├── Fetch_Data.jsx
+│   │   ├── Front_sec.jsx
+│   │   ├── OTP.jsx
+│   │   ├── Phone_number_input.jsx
+│   │   └── Product_details.jsx
+│   │
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   └── Login_page.jsx
+│   │
+│   ├── style/
+│   │   ├── front_comp.css
+│   │   ├── home_page.css
+│   │   └── login_page.css
+│   │
+│   ├── tests/
+│   │   ├── phone_numnber_inp.test.jsx
+│   │   └── setup.test.jsx
+│   │
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+│
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── package-lock.json
+├── README.md
+|__ setupTests.js
+└── vite.config.js
+```
+
+
 ## Testing
 
 Tests were implemented for the **Phone Number Input Component** (`Phone_number_input.jsx`) using Vitest and React Testing Library.
