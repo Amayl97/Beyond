@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "../style/login_page.css";
 
-function OTP({onAuthentication, onBack}) {
+function OTP({onAuthentication}) {
     const [otp, setOtp] = useState(["", "", "", "", "", ""]);
    
     
@@ -22,6 +22,9 @@ function OTP({onAuthentication, onBack}) {
     }
   }
 
+  const resendOTP = () => {
+    alert("New OTP sent!")
+  }
 
     
   return (
@@ -40,9 +43,10 @@ function OTP({onAuthentication, onBack}) {
         id="inpBoxOtp"
         />
        ))}
+
       </div>
      <div className="btnsContainer">
-       <button onClick={onBack} className="btn" id="backBtn">Back</button>
+       <button onClick={resendOTP} className="btn" id="backBtn">Resend OTP</button>
        <button onClick={verifyOTP} className="btn" id="submitBtn">Submit</button>
      </div>
      

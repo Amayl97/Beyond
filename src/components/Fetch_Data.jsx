@@ -49,16 +49,16 @@ function Fetch_Data() {
         {loading ? (
           <p>Loading products...</p>
         ) : error ? (
-          <p>{error}</p>
+          <p className="error">{error}</p>
         ) : selectedProduct !== null ? (
           <Product_details
             product={selectedProduct}
             onBack={() => setSelectedProduct(null)}
           />
         ) : filteredProduct.length === 0 ? (
-          <p className="noProd">No products found.</p>
+          <p className="error">No products found.</p>
         ) : (
-      <div className="list_items">
+      <div className="list_items" >
       {filteredProduct.slice(0, visibleProducts).map((product) => (
         <div
           key={product.id}
