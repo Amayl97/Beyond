@@ -20,12 +20,12 @@ function Phone_number_input({ onLogin }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (phoneNumber.length !== phoneLengths[countryCode]) {
+    if (!phoneNumber || phoneNumber.length !== phoneLengths[countryCode]) {
       setPhoneError("Enter a valid number!");
       return;
     }
 
-    onLogin(`${countryCode}${phoneNumber}`);
+    onLogin();
   };
 
   const handlePhoneNumber = (e) => {
@@ -37,7 +37,7 @@ function Phone_number_input({ onLogin }) {
   
 
   return (
-    <form onSubmit={handleSubmit} className="loginForm">
+    <form onSubmit={handleSubmit} className="loginForm" noValidate>
        <h2 className="heading">Login</h2>
       {phoneError && (
         <p className="error">{phoneError}</p>
