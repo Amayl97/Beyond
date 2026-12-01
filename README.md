@@ -1,16 +1,49 @@
-# React + Vite
+# Youbloom Assignment
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Tech Stack
 
-Currently, two official plugins are available:
+- **React.js** – Building the user interface and reusable components.
+- **CSS** – Styling and responsive design.
+- **Vite** – Development server and build tool.
+- **Vitest** – Running component tests.
+- **React Testing Library** – Rendering components and testing user interactions.
+- **User Event** – Simulating user interactions such as typing, clicking, and selecting options.
+- **Jest DOM** – Providing additional DOM matchers for assertions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Testing
 
-## React Compiler
+Tests were implemented for the **Phone Number Input Component** (`Phone_number_input.jsx`) using Vitest and React Testing Library.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The test cases cover:
 
-## Expanding the ESLint configuration
+- Displaying an error when the phone number field is empty.
+- Displaying an error when the phone number contains fewer than 10 digits.
+- Allowing only numeric characters in the phone number field.
+- Restricting the input to a maximum of 10 digits.
+- Calling the `onLogin` callback when a valid phone number is submitted.
+- Allowing users to select a different country code.
+- Clearing the error message when the user edits the phone number.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Running Tests
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+Run all tests:
+
+```bash
+npm test
+```
+
+Run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+### Test Results
+
+All 7 test cases for the Phone Number Input Component pass successfully.
